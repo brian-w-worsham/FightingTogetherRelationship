@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+  <tags>
+    <tag language="English" />
+  </tags>
+  <strings>
+    <string id="FTR_Output_001" text="Your relation is decreased by {DECREASED_VALUE} to {NEW_RELATION_VALUE} with {HERO}" />
+    <string id="FTR_Output_002" text="Your relation is increased by {INCREASED_VALUE} to {NEW_RELATION_VALUE} with {HERO}" />
+  </strings>
+</base>

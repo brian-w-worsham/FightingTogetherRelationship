@@ -1,0 +1,14 @@
+bin/
+obj/
+TestResults/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+src/**/bin/
+src/**/obj/
+tests/**/bin/
+tests/**/obj/
+Module/bin/
+downloaded_mod/

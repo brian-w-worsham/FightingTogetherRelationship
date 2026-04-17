@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Fighting_Together_Relationship>
+	<Custom_Values enable ="false">							<!-- Set to "true" to enable your custom values (if set to false, it will use the default values) -->
+		<Minimum_Enemies>50</Minimum_Enemies>				<!-- Set the minimum amount of enemy troops you have to fight in order to gain or lose relationship (deafult = 50) -->
+		<Minimum_Allies>30</Minimum_Allies>					<!-- Set the minimum amount of ally troops that have to been in your party/army in order to gain or lose relationship (deafult = 30) -->
+		<Relation_Cap>100</Relation_Cap>					<!-- Set the relationship cap for all allies. Allies won't exceed this cap with relationship gained from this mod. (default & base game default = 100) -->
+	</Custom_Values>
+	<Relationship_Loss enable ="true">						<!-- Set to "false" if you don't want to lose relation upon losing a battle -->
+		<Loss_Multiplier>1.0</Loss_Multiplier>				<!-- Set a multiplier to change the amount of relation loss. Example: 0.5 = you'll only lose half the amout of the calculated value / 1.5 = you will lose 1.5x times as much relation as calculated (default = 1.0) -->
+	</Relationship_Loss>
+	<Relationship_Gain enable ="true">						<!-- Set to "false" if you don't want to gain relationship from this mod -->
+		<Gain_Multiplier>1.0</Gain_Multiplier>				<!-- Set a multiplier to change the amount of relation gained. Example: 0.5 = you'll only gain half the amout of the calculated value / 1.5 = you will gain 1.5x times as much relation as calculated (default = 1.0) -->
+	</Relationship_Gain>
+	<Relationship_Player_HostileAI enable ="false">			<!-- If set to "true", the player will lose relationship with enemies that were fought against in battle -->
+	</Relationship_Player_HostileAI>
+	<Companions enable ="true">								<!-- Set to "false" to disable companions relationship change -->
+		<Base_Value>0</Base_Value>							<!-- Set a base value of relationship for your companions, this will be added on top of the calculation (default = 0) -->
+	</Companions>
+	<Spouse enable ="true">								<!-- Set to "false" to disable spouse relationship change-->
+		<Base_Value>0</Base_Value>							<!-- Set a base value of relationship for your spouse, this will be added on top of the calculation (default = 0) -->
+	</Spouse>
+	<Children enable ="true">							<!-- Set to "false" to disable childrens relationship change-->
+		<Base_Value>0</Base_Value>							<!-- Set a base value of relationship for your children, this will be added on top of the calculation (default = 0) -->
+	</Children>
+	<Chatlog_Output enable ="false">						<!-- Set to "true" to change the display method of relation changes (from this mod) to chat log notifications instead of the banner popup -->
+	</Chatlog_Output>
+	<Relationship_Between_AI enable ="false">				<!-- Set to "true" to enable relation change between AI characters of the same faction-->
+		<Relationship_Loss enable ="false">					<!-- Set to "true" to enable relation loss between AI characters of the same faction-->
+			<Loss_Multiplier>1.0</Loss_Multiplier>			<!-- Functions the same way as the multiplier for the player (default = 1.0) -->
+		</Relationship_Loss>
+		<Relationship_Gain enable ="false">					<!-- Set to "true" to ebale relation gain between AI characters of the same faction-->
+			<Gain_Multiplier>1.0</Gain_Multiplier>			<!-- Functions the same way as the multiplier for the player (default = 1.0) -->
+		</Relationship_Gain>
+		<Relationship_Change_Hostile_AI enable ="false">	<!-- Set to "true" to enable relation change between hostile AI parties. If enabled, hostile AI parties will lose relation everytime they fight each other in battle-->
+		</Relationship_Change_Hostile_AI>
+	</Relationship_Between_AI>
+</Fighting_Together_Relationship>
