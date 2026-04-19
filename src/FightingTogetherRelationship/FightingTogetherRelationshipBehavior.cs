@@ -1,5 +1,7 @@
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.MapEvents;
+using TaleWorlds.Core;
+using TaleWorlds.Library;
 
 namespace FightingTogetherRelationship
 {
@@ -42,16 +44,36 @@ namespace FightingTogetherRelationship
 
         internal void OnPlayerBattleEnd(MapEvent mapEvent)
         {
-            _runtimeService.ApplyPlayerBattleRelations(
-                mapEvent,
-                FightingTogetherRelationshipContext.Settings);
+            try
+            {
+                _runtimeService.ApplyPlayerBattleRelations(
+                    mapEvent,
+                    FightingTogetherRelationshipContext.Settings);
+            }
+            catch (System.Exception ex)
+            {
+                InformationManager.DisplayMessage(
+                    new InformationMessage(
+                        $"FightingTogetherRelationship: Player battle relation update failed: {ex.Message}",
+                        Colors.Red));
+            }
         }
 
         internal void OnMapEventEnded(MapEvent mapEvent)
         {
-            _runtimeService.ApplyAiBattleRelations(
-                mapEvent,
-                FightingTogetherRelationshipContext.Settings);
+            try
+            {
+                _runtimeService.ApplyAiBattleRelations(
+                    mapEvent,
+                    FightingTogetherRelationshipContext.Settings);
+            }
+            catch (System.Exception ex)
+            {
+                InformationManager.DisplayMessage(
+                    new InformationMessage(
+                        $"FightingTogetherRelationship: AI battle relation update failed: {ex.Message}",
+                        Colors.Red));
+            }
         }
     }
 }
