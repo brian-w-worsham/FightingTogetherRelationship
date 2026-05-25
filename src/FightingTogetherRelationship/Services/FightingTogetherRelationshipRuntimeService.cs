@@ -71,7 +71,7 @@ namespace FightingTogetherRelationship
             PlayerBattleCalculationContext context = new PlayerBattleCalculationContext(
                 new BattleSideSnapshot(playerSide.TroopCount, playerSide.TroopCasualties),
                 new BattleSideSnapshot(enemySide.TroopCount, enemySide.TroopCasualties),
-                playerSide.GetPlayerPartyContributionRate(),
+                CalculatePlayerContributionRate(playerSide),
                 playerSide == mapEvent.Winner,
                 Equals(playerSide.LeaderParty, PartyBase.MainParty));
 
@@ -661,6 +661,36 @@ namespace FightingTogetherRelationship
             }
 
             return null;
+        }
+
+        private static float CalculatePlayerContributionRate(MapEventSide playerSide)
+        {
+            if (playerSide?.Parties == null)
+            {
+                return 0f;
+            }
+
+            MapEventParty playerParty = playerSide.Parties.FirstOrDefault(p => Equals(p?.Party, PartyBase.MainParty));
+            if (playerParty == null)
+            {
+                return 0f;
+            }
+
+            int playerContribution = Math.Max(0, playerParty.ContributionToBattle);
+            int sideContribution = playerSide.Parties.Sum(p => Math.Max(0, p?.ContributionToBattle ?? 0));
+            if (sideContribution > 0)
+            {
+                return MBMath.ClampFloat((float)playerContribution / sideContribution, 0f, 1f);
+            }
+
+            int playerTroops = Math.Max(0, playerParty.HealthyManCountAtStart);
+            int sideTroops = playerSide.Parties.Sum(p => Math.Max(0, p?.HealthyManCountAtStart ?? 0));
+            if (sideTroops > 0)
+            {
+                return MBMath.ClampFloat((float)playerTroops / sideTroops, 0f, 1f);
+            }
+
+            return 0f;
         }
 
         private static List<PartyBase> GetInitialParties(IEnumerable<MapEventParty> eventParties)
